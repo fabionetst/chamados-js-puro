@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Chamados TI - Fase 1 (JS Puro)</title>
+        <style>
+            body {
+                font-family: system-ui, -apple-system, sans-serif;
+                background-color: #f4f6f8;
+                color: #1f2937;
+                max-width: 700px;
+                margin: 40px auto;
+                padding: 0 20px;
+            }
+            .card {
+                background: white;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+                margin-bottom: 20px;
+            }
+            input, select, button {
+                width: 100%;
+                margin-top: 8px;
+                margin-bottom: 14px;
+                border: 1px solid #d1d5db;
+                border-radius: 6px;
+                box-sizing: border-box;
+            }
+            button {
+                background-color: #2563eb;
+                color: white;
+                font-weight: bold;
+                border: none;
+                cursor: pointer;
+            }
+            button:hover {
+                background-color: #1e4dd8;
+            }
+            .item-chamado {
+                border-left: 4px solid #2563eb;
+                padding: 10px 14px;
+                background: #f9fafb;
+                margin-bottom: 10px;
+                border-radius: 4px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>🛠️ Abertura de Chamados TI</h1>
+
+        <div class="card">
+            <form id="form-chamado">
+                <label for="titulo">Título do problema</label>
+                <input type="text" id="titulo" placeholder="Ex: Pc do caixa não liga." required>
+
+                <label for="prioridade">Prioridade</label>
+                <select id="prioridade">
+                    <option value="BAIXA">Baixa</option>
+                    <option value="MEDIA" selected>Média</option>
+                    <option value="ALTA">Alta</option>
+                </select>
+                <button type="submit">Abrir Chamado</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Chamados Abertos (<span id="contador">0</span>)</h2>
+            <div id="lista-chamados"></div>
+        </div>
+        <script src="app.js"></script>
+    </body>
+</html>
