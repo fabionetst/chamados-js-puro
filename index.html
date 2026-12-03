@@ -1,16 +1,16 @@
-<!-- Aplicativo chamdos JS puro 0.1.0-Alpha -->
 <!DOCTYPE html>
 <html lang="pt-BR">
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Chamados TI - Fase 1 (JS Puro)</title>
+        <title>Chamados TI - JavaScript Puro</title>
         <style>
+            * {
+                box-sizing: border-box;
+            }
             body {
                 font-family: system-ui, -apple-system, sans-serif;
                 background-color: #f4f6f8;
                 color: #1f2937;
-                max-width: 700px;
+                max-width: 720px;
                 margin: 40px auto;
                 padding: 0 20px;
             }
@@ -18,58 +18,209 @@
                 background: white;
                 padding: 20px;
                 border-radius: 8px;
-                box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
                 margin-bottom: 20px;
             }
-            input, select, button {
+            input, select, button.btn-primary {
                 width: 100%;
-                margin-top: 8px;
+                padding: 10px;
+                margin-top: 6px;
                 margin-bottom: 14px;
                 border: 1px solid #d1d5db;
                 border-radius: 6px;
-                box-sizing: border-box;
             }
-            button {
+             button.btn-primary {
                 background-color: #2563eb;
                 color: white;
                 font-weight: bold;
                 border: none;
                 cursor: pointer;
             }
-            button:hover {
-                background-color: #1e4dd8;
+             button.btn-primary:hover {
+                background-color: #1d4ed8;
             }
-            .item-chamado {
-                border-left: 4px solid #2563eb;
-                padding: 10px 14px;
-                background: #f9fafb;
-                margin-bottom: 10px;
-                border-radius: 4px;
+
+            .filtros {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 16px;
+            }
+            .btn-filtro {
+                padding: 6px 12px;
+                border: 1px solid #d1d5db;
+                background: #fff;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 14px;
+            }
+            .btn-filtro.ativo {
+                background: #1f2937;
+                color: #fff;
+                border-color: #1f2937;
             }
         </style>
     </head>
+
     <body>
-        <h1>🛠️ Abertura de Chamados TI</h1>
+        <h1>🛠️ Abertura de Chamados</h1>
 
         <div class="card">
-            <form id="form-chamado">
-                <label for="titulo">Título do problema</label>
-                <input type="text" id="titulo" placeholder="Ex: Pc do caixa não liga." required>
+            <form>
+                <label>Título do problema: </label>
+                <input type="text" placeholder="Ex: Impressora térmica sem rede." required>
 
-                <label for="prioridade">Prioridade</label>
-                <select id="prioridade">
-                    <option value="BAIXA">Baixa</option>
-                    <option value="MEDIA" selected>Média</option>
-                    <option value="ALTA">Alta</option>
+                <label>Prioridade:</label>
+                <select>
+                    <option>Baixa</option>
+                    <option>Média</option>
+                    <option>Auta</option>
                 </select>
-                <button type="submit">Abrir Chamado</button>
+                <button type="submit" class="btn-primary">Abrir Chamado</button>
             </form>
         </div>
 
         <div class="card">
-            <h2>Chamados Abertos (<span id="contador">0</span>)</h2>
-            <div id="lista-chamados"></div>
+            <h2>Chamados (0)</h2>
+
+            <div class="filtro">
+                <button type="button" class="btn-filtro ativo">Todos</button>
+                <button type="button" class="btn-filtro">Abertos</button>
+                <button type="button" class="btn-filtro">Resolvidos</button>
+            </div>
         </div>
-        <script src="app.js"></script>
     </body>
 </html>
+
+
+<!--DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chamados TI - JavaScript Puro</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #f4f6f8;
+            color: #1f2937;
+            max-width: 720px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+        input, select, button.btn-primary {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+        }
+        button.btn-primary {
+            background-color: #2563eb;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+        button.btn-primary:hover { background-color: #1d4ed8; }
+
+        /* Barra de filtros */
+        .filtros {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .btn-filtro {
+            padding: 6px 12px;
+            border: 1px solid #d1d5db;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-filtro.ativo {
+            background: #1f2937;
+            color: #fff;
+            border-color: #1f2937;
+        }
+
+        /* Item da lista de chamados */
+        .item-chamado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #2563eb;
+            padding: 12px 14px;
+            background: #f9fafb;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .item-chamado.resolvido {
+            opacity: 0.65;
+            border-left-color: #10b981;
+        }
+        .item-chamado.resolvido .titulo-chamado {
+            text-decoration: line-through;
+        }
+        .acoes {
+            display: flex;
+            gap: 6px;
+        }
+        .btn-acao {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .btn-resolver { background: #dcfce7; color: #166534; }
+        .btn-excluir { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+
+    <h1>🛠️ Abertura de Chamados TI</h1>
+
+    <div class="card">
+        <form id="form-chamado">
+            <label for="titulo">Título do Problema:</label>
+            <input type="text" id="titulo" placeholder="Ex: Impressora térmica sem rede" required>
+
+            <label for="prioridade">Prioridade:</label>
+            <select id="prioridade">
+                <option value="BAIXA">Baixa</option>
+                <option value="MEDIA" selected>Média</option>
+                <option value="ALTA">Alta</option>
+            </select>
+
+            <button type="submit" class="btn-primary">Abrir Chamado</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Chamados (<span id="contador">0</span>)</h2>
+
+        <div class="filtros">
+            <button type="button" class="btn-filtro ativo" data-filtro="TODOS">Todos</button>
+            <button type="button" class="btn-filtro" data-filtro="ABERTO">Abertos</button>
+            <button type="button" class="btn-filtro" data-filtro="RESOLVIDO">Resolvidos</button>
+        </div>
+
+        <div id="lista-chamados"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html-->
