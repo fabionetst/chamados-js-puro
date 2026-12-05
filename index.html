@@ -1,99 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <title>Chamados TI - JavaScript Puro</title>
-        <style>
-            * {
-                box-sizing: border-box;
-            }
-            body {
-                font-family: system-ui, -apple-system, sans-serif;
-                background-color: #f4f6f8;
-                color: #1f2937;
-                max-width: 720px;
-                margin: 40px auto;
-                padding: 0 20px;
-            }
-            .card {
-                background: white;
-                padding: 20px;
-                border-radius: 8px;
-                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-                margin-bottom: 20px;
-            }
-            input, select, button.btn-primary {
-                width: 100%;
-                padding: 10px;
-                margin-top: 6px;
-                margin-bottom: 14px;
-                border: 1px solid #d1d5db;
-                border-radius: 6px;
-            }
-             button.btn-primary {
-                background-color: #2563eb;
-                color: white;
-                font-weight: bold;
-                border: none;
-                cursor: pointer;
-            }
-             button.btn-primary:hover {
-                background-color: #1d4ed8;
-            }
-
-            .filtros {
-                display: flex;
-                gap: 8px;
-                margin-bottom: 16px;
-            }
-            .btn-filtro {
-                padding: 6px 12px;
-                border: 1px solid #d1d5db;
-                background: #fff;
-                border-radius: 6px;
-                cursor: pointer;
-                font-size: 14px;
-            }
-            .btn-filtro.ativo {
-                background: #1f2937;
-                color: #fff;
-                border-color: #1f2937;
-            }
-        </style>
-    </head>
-
-    <body>
-        <h1>🛠️ Abertura de Chamados</h1>
-
-        <div class="card">
-            <form>
-                <label>Título do problema: </label>
-                <input type="text" placeholder="Ex: Impressora térmica sem rede." required>
-
-                <label>Prioridade:</label>
-                <select>
-                    <option>Baixa</option>
-                    <option>Média</option>
-                    <option>Auta</option>
-                </select>
-                <button type="submit" class="btn-primary">Abrir Chamado</button>
-            </form>
-        </div>
-
-        <div class="card">
-            <h2>Chamados (0)</h2>
-
-            <div class="filtro">
-                <button type="button" class="btn-filtro ativo">Todos</button>
-                <button type="button" class="btn-filtro">Abertos</button>
-                <button type="button" class="btn-filtro">Resolvidos</button>
-            </div>
-        </div>
-    </body>
-</html>
-
-
-<!--DOCTYPE html>
-<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -223,4 +129,4 @@
 
     <script src="app.js"></script>
 </body>
-</html-->
+</html>
